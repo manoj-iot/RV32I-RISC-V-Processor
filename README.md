@@ -8,8 +8,7 @@ the ZedBoard (XC7Z020). This project implements an RV32I instruction subset.
 - RTL development: complete.
 - Full-CPU behavioral simulation: passed.
 - Full-CPU Vivado synthesis with `riscv_top` as top: complete.
-- FPGA board implementation, constraints, bitstream, and hardware testing:
-  pending.
+- FPGA hardware test on the ZedBoard: passed with the sample program.
 
 Vivado project and full-CPU synthesis reports are not included in this repo.
 
@@ -34,8 +33,10 @@ In Vivado, add the files in `RTL/` as design sources, choose `tb_riscv` from
 `Testbench/` as the simulation top, and ensure the ROM file is available to the
 simulator.
 
-## FPGA work remaining
+## FPGA hardware result
 
-Add ZedBoard pin and clock constraints, review the full-CPU utilization and
-timing reports, then implement and test on hardware. No XDC or bitstream is
-included yet.
+The CPU ran the sample program on the ZedBoard (XC7Z020). The registers, read
+through a Vivado VIO core, match the simulation: x1 to x5 are `0xA`, `0x5`,
+`0xF`, `0x5`, `0x5`, and the PC stops at `0x14`. The register contents
+were verified with no errors. The VIO wrapper, constraints and bitstream are
+not included in this repo.
